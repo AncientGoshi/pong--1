@@ -2,52 +2,32 @@ namespace SpriteKind {
     export const boundary = SpriteKind.create()
 }
 
-controller.combos.attachCombo(controller.combos.idToString(controller.combos.ID.A), function on_combos_attach_combo() {
-    
-    i = 1
-})
-controller.combos.attachCombo(controller.combos.idToString(controller.combos.ID.right), function on_combos_attach_combo2() {
-    
-    if (_45 == 1) {
-        statusbar.value = 0
-        _45 = 0
-        effects.clearParticles(statusbar)
-        mySprite.setVelocity(0, 0)
-        myEnemy.setVelocity(0, 0)
-        mySprite2.setVelocity(0, 0)
-        mySprite.startEffect(effects.fire)
-        pause(1000)
-        mySprite.setKind(SpriteKind.Food)
-        mySprite.setVelocity(50, 0)
-        mySprite.startEffect(effects.trail)
-        pause(20)
-        mySprite.startEffect(effects.trail)
-        pause(20)
-        mySprite.startEffect(effects.trail)
-        info.changeScoreBy(10)
-    }
-    
-})
-sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Player, function on_on_overlap(sprite: Sprite, otherSprite: Sprite) {
-    
-    mySprite.setVelocity(0 - mySprite.vx, mySprite.vy)
-    info.changeScoreBy(1)
-    if (myDart == 0) {
-        statusbar.value += 1
-    }
-    
-    if (statusbar.value == statusbar.max) {
-        _45 = 1
-    } else {
-        _45 = 0
-    }
-    
-})
-info.onCountdownEnd(function on_countdown_end() {
-    
-    myDart = 0
-    mySprite.setVelocity(mySprite.vx / 2, mySprite.vy / 2)
-    mySprite2.setImage(img`
+//  ----------------------------
+//  Images
+//  ----------------------------
+function ball_image(): Image {
+    return img`
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+    `
+}
+
+function paddle_image(): Image {
+    return img`
         . . . . . . . . . . . . . 1 1 1
         . . . . . . . . . . . . . 1 1 1
         . . . . . . . . . . . . . 1 1 1
@@ -64,43 +44,53 @@ info.onCountdownEnd(function on_countdown_end() {
         . . . . . . . . . . . . . 1 1 1
         . . . . . . . . . . . . . 1 1 1
         . . . . . . . . . . . . . 1 1 1
-        `)
-})
-sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function on_on_overlap2(sprite2: Sprite, otherSprite2: Sprite) {
-    mySprite.setVelocity(0 - mySprite.vx, mySprite.vy)
-})
-controller.combos.attachCombo(controller.combos.idToString(controller.combos.ID.left), function on_combos_attach_combo3() {
-    
-    if (statusbar.value == statusbar.max) {
-        myDart = 1
-        mySprite2.setImage(img`
-            . . . . . . . . . 9 9 9 6 . . .
-            . . . . . . . . . 9 9 9 6 . . .
-            . . . . . . . . . 9 9 9 . 6 . .
-            . . . . . . . . . 9 9 9 . 6 . .
-            . . . . . . . . . 9 9 9 . 9 6 .
-            . . . . . . . . . 9 9 9 . . 6 .
-            . . . . . . . . . 9 9 9 . . 9 6
-            . . . . . . . . . 9 9 9 . . . 6
-            . . . . . . . . . 9 9 9 . . . 6
-            . . . . . . . . . 9 9 9 . . 9 6
-            . . . . . . . . . 9 9 9 . . 6 .
-            . . . . . . . . . 9 9 9 . 9 6 .
-            . . . . . . . . . 9 9 9 . 6 . .
-            . . . . . . . . . 9 9 9 . 6 . .
-            . . . . . . . . . 9 9 9 6 . . .
-            . . . . . . . . . 9 9 9 6 . . .
-            `)
-        statusbar.value = 0
-        effects.clearParticles(statusbar)
-        mySprite.setVelocity(mySprite.vx * 2, mySprite.vy * 2)
-        info.startCountdown(20)
-    }
-    
-})
-sprites.onOverlap(SpriteKind.Food, SpriteKind.Enemy, function on_on_overlap3(sprite3: Sprite, otherSprite3: Sprite) {
-    mySprite.setBounceOnWall(false)
-    myEnemy.setImage(img`
+    `
+}
+
+function dart_paddle_image(): Image {
+    return img`
+        . . . . . . . . . 9 9 9 6 . . .
+        . . . . . . . . . 9 9 9 6 . . .
+        . . . . . . . . . 9 9 9 . 6 . .
+        . . . . . . . . . 9 9 9 . 6 . .
+        . . . . . . . . . 9 9 9 . 9 6 .
+        . . . . . . . . . 9 9 9 . . 6 .
+        . . . . . . . . . 9 9 9 . . 9 6
+        . . . . . . . . . 9 9 9 . . . 6
+        . . . . . . . . . 9 9 9 . . . 6
+        . . . . . . . . . 9 9 9 . . 9 6
+        . . . . . . . . . 9 9 9 . . 6 .
+        . . . . . . . . . 9 9 9 . 9 6 .
+        . . . . . . . . . 9 9 9 . 6 . .
+        . . . . . . . . . 9 9 9 . 6 . .
+        . . . . . . . . . 9 9 9 6 . . .
+        . . . . . . . . . 9 9 9 6 . . .
+    `
+}
+
+function enemy_paddle_image(): Image {
+    return img`
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+        1 1 1 . . . . . . . . . . . . .
+    `
+}
+
+function enemy_hit_image(): Image {
+    return img`
         1 1 1 . . . . . . . . . . . . .
         1 1 1 . . . . . . . . . . . . .
         1 1 1 . . . . . . . . . . . . .
@@ -117,137 +107,183 @@ sprites.onOverlap(SpriteKind.Food, SpriteKind.Enemy, function on_on_overlap3(spr
         1 1 1 . . . . . . . . . . . . .
         1 1 1 . . . . . . . . . . . . .
         1 1 1 . . . . . . . . . . . . .
-        `)
-    myEnemy.startEffect(effects.fire)
-    myEnemy.startEffect(effects.disintegrate)
-    pause(1000)
-    effects.clearParticles(myEnemy)
-    effects.clearParticles(mySprite)
-    myEnemy.setImage(img`
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        `)
-    mySprite.setPosition(80, 60)
-    mySprite.setKind(SpriteKind.Projectile)
-    mySprite.setVelocity(50, 50)
-    mySprite.setBounceOnWall(true)
-})
-let myDart = 0
-let i = 0
-let myEnemy : Sprite = null
-let mySprite2 : Sprite = null
-let mySprite : Sprite = null
-let statusbar : StatusBarSprite = null
-let _45 = 0
-statusbar = statusbars.create(160, 4, StatusBarKind.Energy)
-statusbar.max = 1
-statusbar.setStatusBarFlag(StatusBarFlag.SmoothTransition, true)
-statusbar.positionDirection(CollisionDirection.Bottom)
-statusbar.value = 0
-statusbar.setColor(2, 5, 5)
+    `
+}
+
+//  ----------------------------
+//  Game state
+//  ----------------------------
+let dart_mode = false
+let special_ready = false
+let slow_mode_enabled = false
+let ball_is_slowed = false
+let BALL_START_SPEED_X = 200
+let BALL_START_SPEED_Y = 200
+let PLAYER_X = 0
+let ENEMY_X = 160
+let CENTER_X = 80
+let CENTER_Y = 60
+//  ----------------------------
+//  Setup
+//  ----------------------------
+let energy_bar = statusbars.create(160, 4, StatusBarKind.Energy)
+energy_bar.max = 1
+energy_bar.value = 0
+energy_bar.setStatusBarFlag(StatusBarFlag.SmoothTransition, true)
+energy_bar.positionDirection(CollisionDirection.Bottom)
+energy_bar.setColor(2, 5, 5)
 info.setScore(0)
-mySprite = sprites.create(img`
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-        `, SpriteKind.Projectile)
-mySprite.setScale(0.125, ScaleAnchor.Middle)
-mySprite.setPosition(80, 60)
-mySprite2 = sprites.create(img`
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        . . . . . . . . . . . . . 1 1 1
-        `, SpriteKind.Player)
-mySprite2.setPosition(0, 65)
-controller.moveSprite(mySprite2, 0, 100)
-myEnemy = sprites.create(img`
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        1 1 1 . . . . . . . . . . . . .
-        `, SpriteKind.Enemy)
-myEnemy.setPosition(160, 65)
-mySprite2.setScale(1.5, ScaleAnchor.Middle)
-myEnemy.setScale(1.5, ScaleAnchor.Middle)
-mySprite.setBounceOnWall(true)
-mySprite.setVelocity(50, 50)
-mySprite2.setStayInScreen(true)
-forever(function on_forever() {
-    if (mySprite.x < 10) {
-        sprites.destroy(mySprite)
+let ball = sprites.create(ball_image(), SpriteKind.Projectile)
+ball.setScale(0.125, ScaleAnchor.Middle)
+ball.setPosition(CENTER_X, CENTER_Y)
+ball.setBounceOnWall(true)
+ball.setVelocity(BALL_START_SPEED_X, BALL_START_SPEED_Y)
+let player_paddle = sprites.create(paddle_image(), SpriteKind.Player)
+player_paddle.setPosition(PLAYER_X, 65)
+player_paddle.setScale(1.5, ScaleAnchor.Middle)
+player_paddle.setStayInScreen(true)
+controller.moveSprite(player_paddle, 0, 100)
+let enemy_paddle = sprites.create(enemy_paddle_image(), SpriteKind.Enemy)
+enemy_paddle.setPosition(ENEMY_X, 65)
+enemy_paddle.setScale(1.5, ScaleAnchor.Middle)
+//  ----------------------------
+//  Helper functions
+//  ----------------------------
+function reset_ball() {
+    ball.setKind(SpriteKind.Projectile)
+    ball.setPosition(CENTER_X, CENTER_Y)
+    ball.setVelocity(BALL_START_SPEED_X, BALL_START_SPEED_Y)
+    ball.setBounceOnWall(true)
+}
+
+function bounce_ball_x() {
+    ball.setVelocity(0 - ball.vx, ball.vy)
+}
+
+function set_special_ready(value: boolean) {
+    
+    special_ready = value
+    if (special_ready) {
+        energy_bar.value = energy_bar.max
+    } else {
+        energy_bar.value = 0
+        effects.clearParticles(energy_bar)
+    }
+    
+}
+
+function stop_everything() {
+    ball.setVelocity(0, 0)
+    player_paddle.setVelocity(0, 0)
+    enemy_paddle.setVelocity(0, 0)
+}
+
+//  ----------------------------
+//  Controls
+//  ----------------------------
+controller.combos.attachCombo(controller.combos.idToString(controller.combos.ID.A), function enable_slow_mode() {
+    
+    slow_mode_enabled = true
+})
+controller.combos.attachCombo(controller.combos.idToString(controller.combos.ID.right), function use_fire_attack() {
+    if (!special_ready) {
+        return
+    }
+    
+    set_special_ready(false)
+    stop_everything()
+    ball.startEffect(effects.fire)
+    pause(1000)
+    ball.setKind(SpriteKind.Food)
+    ball.setVelocity(50, 0)
+    for (let index = 0; index < 3; index++) {
+        ball.startEffect(effects.trail)
+        pause(20)
+    }
+    info.changeScoreBy(10)
+})
+controller.combos.attachCombo(controller.combos.idToString(controller.combos.ID.left), function activate_dart_mode() {
+    
+    if (energy_bar.value != energy_bar.max) {
+        return
+    }
+    
+    dart_mode = true
+    player_paddle.setImage(dart_paddle_image())
+    set_special_ready(false)
+    ball.setVelocity(ball.vx * 2, ball.vy * 2)
+    info.startCountdown(20)
+})
+//  ----------------------------
+//  Overlap events
+//  ----------------------------
+sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Player, function on_ball_hits_player(sprite: Sprite, other_sprite: Sprite) {
+    bounce_ball_x()
+    info.changeScoreBy(1)
+    if (!dart_mode) {
+        energy_bar.value += 1
+    }
+    
+    set_special_ready(energy_bar.value == energy_bar.max)
+})
+sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function on_ball_hits_enemy(sprite: Sprite, other_sprite: Sprite) {
+    bounce_ball_x()
+})
+sprites.onOverlap(SpriteKind.Food, SpriteKind.Enemy, function on_fire_attack_hits_enemy(sprite: Sprite, other_sprite: Sprite) {
+    ball.setBounceOnWall(false)
+    enemy_paddle.setImage(enemy_hit_image())
+    enemy_paddle.startEffect(effects.fire)
+    enemy_paddle.startEffect(effects.disintegrate)
+    pause(1000)
+    effects.clearParticles(enemy_paddle)
+    effects.clearParticles(ball)
+    enemy_paddle.setImage(enemy_paddle_image())
+    reset_ball()
+})
+//  ----------------------------
+//  Countdown
+//  ----------------------------
+info.onCountdownEnd(function on_countdown_end() {
+    
+    dart_mode = false
+    player_paddle.setImage(paddle_image())
+    ball.setVelocity(ball.vx / 2, ball.vy / 2)
+})
+//  ----------------------------
+//  Game loop
+//  ----------------------------
+forever(function update_enemy_and_dart_position() {
+    enemy_paddle.setPosition(ENEMY_X, ball.y)
+    if (dart_mode) {
+        player_paddle.setPosition(7, ball.y)
     }
     
 })
-forever(function on_forever2() {
-    while (mySprite.x - mySprite2.x < 15 && i == 1) {
-        mySprite.setVelocity(mySprite.vx / 2, mySprite.vy / 2)
+forever(function check_ball_out_of_bounds() {
+    if (ball.x < 10) {
+        sprites.destroy(ball)
     }
-    while (!(mySprite.x - mySprite2.x < 15) && i == 1) {
-        mySprite.setVelocity(mySprite.vx * 2, mySprite.vy * 2)
-    }
+    
 })
-forever(function on_forever3() {
-    while (_45 == 1) {
-        statusbar.startEffect(effects.ashes, 999999999)
-        pause(1)
+forever(function update_slow_mode() {
+    
+    if (!slow_mode_enabled) {
+        return
     }
+    
+    let ball_is_close_to_player = ball.x - player_paddle.x < 15
+    if (ball_is_close_to_player && !ball_is_slowed) {
+        ball.setVelocity(ball.vx / 2, ball.vy / 2)
+        ball_is_slowed = true
+    } else if (!ball_is_close_to_player && ball_is_slowed) {
+        ball.setVelocity(ball.vx * 2, ball.vy * 2)
+        ball_is_slowed = false
+    }
+    
 })
-forever(function on_forever4() {
-    myEnemy.setPosition(160, mySprite.y)
-    if (myDart == 1) {
-        mySprite2.setPosition(7, mySprite.y)
+forever(function show_special_ready_effect() {
+    if (special_ready) {
+        energy_bar.startEffect(effects.ashes, 100)
     }
     
 })
